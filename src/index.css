@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme palettes ───────────────────────────────────────────────────────
+   Tokens are space-separated RGB channels so Tailwind opacity modifiers
+   (e.g. bg-accent/10) resolve to rgb(var(--accent) / 0.1).
+   The active theme is set via a `.dark` / `.light` class on <html>.        */
+
+:root,
+html.dark {
+  --bg-0: 10 10 12;
+  --bg-1: 14 14 17;
+  --bg-2: 20 20 24;
+  --bg-3: 26 26 31;
+  --bg-4: 33 33 40;
+  --line: 38 38 46;
+  --line-soft: 29 29 35;
+  --line-bright: 51 51 61;
+  --ink: 230 230 234;
+  --ink-dim: 154 154 166;
+  --ink-faint: 106 106 118;
+  --accent: 110 159 255;
+  --accent-soft: 59 91 219;
+  --accent-glow: 138 180 255;
+  --pos: 31 209 122;
+  --neg: 255 90 106;
+  --warn: 245 166 35;
+  --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.02) inset, 0 8px 40px -12px rgba(0, 0, 0, 0.6);
+  /* syntax */
+  --syn-kw: 201 138 255;
+  --syn-str: 126 231 135;
+  --syn-num: 255 178 122;
+  --syn-fn: 121 192 255;
+  --syn-type: 110 159 255;
+  --dot: 255 255 255;
+}
+
+html.light {
+  --bg-0: 246 247 249;
+  --bg-1: 255 255 255;
+  --bg-2: 241 243 246;
+  --bg-3: 233 236 240;
+  --bg-4: 224 228 234;
+  --line: 223 227 233;
+  --line-soft: 234 237 241;
+  --line-bright: 203 209 218;
+  --ink: 24 27 34;
+  --ink-dim: 82 89 102;
+  --ink-faint: 132 139 151;
+  --accent: 53 104 230;
+  --accent-soft: 37 84 209;
+  --accent-glow: 41 88 205;
+  --pos: 21 150 70;
+  --neg: 214 40 57;
+  --warn: 183 113 18;
+  --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.7) inset, 0 10px 34px -16px rgba(15, 23, 42, 0.28);
+  /* syntax */
+  --syn-kw: 166 38 164;
+  --syn-str: 23 124 64;
+  --syn-num: 188 85 9;
+  --syn-fn: 49 96 214;
+  --syn-type: 21 101 192;
+  --dot: 15 20 35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: rgb(var(--bg-0));
+  color: rgb(var(--ink));
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer base {
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+}
+
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-bright)) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--line-bright));
+    background-clip: content-box;
+  }
+  .scroll-thin::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .grid-bg {
+    background-image: radial-gradient(rgb(var(--dot) / 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* syntax-highlight tokens (theme-aware) */
+  .syn-kw { color: rgb(var(--syn-kw)); }
+  .syn-str { color: rgb(var(--syn-str)); }
+  .syn-num { color: rgb(var(--syn-num)); }
+  .syn-fn { color: rgb(var(--syn-fn)); }
+  .syn-type { color: rgb(var(--syn-type)); }
+}
+
+.panel-edge {
+  position: relative;
+}
+.panel-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgb(var(--dot) / 0.06), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-ring {
+  box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35), 0 0 24px -6px rgb(var(--accent) / 0.45);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--line));
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  cursor: pointer;
+  border: 2px solid rgb(var(--bg-1));
+  box-shadow: 0 0 0 1px rgb(var(--accent) / 0.4);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  cursor: pointer;
+  border: 2px solid rgb(var(--bg-1));
+}
+
+.code-scroll {
+  tab-size: 4;
+}
